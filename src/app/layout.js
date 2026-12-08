@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
       lang="en" data-theme="light" className={`${inter} max-w-7xl mx-auto`}>
       <body>
         <Navbar></Navbar>
-        <main>
+        <main data-theme="light">
           {children}
         </main>
       </body>
