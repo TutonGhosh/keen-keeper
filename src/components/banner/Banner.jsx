@@ -2,11 +2,11 @@ import React from 'react';
 
 const Banner = () => {
     return (
-        <div className=''>
+        <div className='text-center'>
             <div className='flex flex-col justify-center items-center space-y-5'>
                 <h1 className='text-5xl font-bold'>Friends to keep close in your life</h1>
                 <p className='max-w-129 text-sm text-gray-600 text-center font-normal'>Your personal shelf of meaningful connections. Browse, tend, and nurture the relationships that matter most.</p>
-                <button className='text-white btn bg-[#244D3f] border-0 shadow-none'>+Add a Friend</button>
+                <button className='text-white btn bg-[#244D3f] border-0 shadow-none'>+ Add a Friend</button>
 
                 <div className='mt-5 grid grid-cols-2 lg:grid-cols-4 gap-5'>
                     <div className='p-10 space-y-3 text-center bg-[#F8FAFC] rounded-2xl'>
