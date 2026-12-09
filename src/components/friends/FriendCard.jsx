@@ -1,11 +1,12 @@
 import React, { use } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const FriendCard = ({friend}) => {
-    const {picture, name, days_since_contact, tags, status} = friend;
+    const {picture, name, days_since_contact, tags, status, id} = friend;
     return (
-      <div>
-        <div className="card bg-base-100 border-2 border-gray-100 ">
+      <Link href={`/friends/${id}`}>
+        <div className="card bg-base-100 border-2 border-gray-100">
           <figure className="px-10 pt-10">
             <Image
             src={picture}
@@ -23,12 +24,9 @@ const FriendCard = ({friend}) => {
                 <div className="badge bg-[#b4f3c9] text-[#244D3f] font-semibold p-3">{tags[1]}</div>
             </div>
             <div className={`${status === 'On-Track' ? 'bg-[#244D3f] text-white' : status === 'Almost-Due' ? 'bg-[#EFAD44] text-white' : status === 'Overdue' ? 'bg-[#ef4444] text-white' : ''} badge rounded-full p-4 my-2`}>{status}</div>
-            <div className="card-actions">
-              {/* <button className="btn btn-primary">Buy Now</button> */}
-            </div>
           </div>
         </div>
-      </div>
+      </Link>
     );
 };
 
