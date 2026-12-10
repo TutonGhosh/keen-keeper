@@ -2,6 +2,7 @@ import { Inter} from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar/Navbar";
 import FriendsLogContext from "@/components/context/FriendsLogContext";
+import Footer from '@/components/footer/Footer';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,13 +16,14 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en" data-theme="light" className={`${inter} max-w-7xl mx-auto`}>
+      lang="en" data-theme="light" className={`${inter}`}>
       <body>
         <FriendsLogContext>
           <Navbar></Navbar>
-          <main data-theme="light">
+          <main data-theme="light" className="max-w-7xl mx-auto">
             {children}
           </main>
+          <Footer></Footer>
         </FriendsLogContext>
       </body>
     </html>

@@ -12,9 +12,9 @@ import {
 } from "recharts";
 
 const Colors= [
-  "#AEE256",
-  "#E25668",
-  "#5668E2",
+  "#06B6D4",
+  "#10B981",
+  "#F43F5E",
 ];
 
 
@@ -40,7 +40,12 @@ const Stats = () => {
         <div className="my-27 md:my-25 p-5 md:max-w-4/5 md:mx-auto">
           <h1 className="text-2xl font-bold">Friendship Analytics</h1>
           <div className="my-10 w-full h-100 bg-[#F8FAFC] rounded-xl">
-            <ResponsiveContainer width="100%" height="90%">
+            {timelineData.length === 0 ? 
+            (<div className="h-full flex justify-center items-center">
+                <h1 className="text-xl md:text-2xl font-bold text-[#244D3f]">No Activity Yet!</h1>
+            </div>) 
+            :
+            (<ResponsiveContainer width="100%" height="90%">
               <PieChart>
                 <Pie
                   data={data}
@@ -63,7 +68,7 @@ const Stats = () => {
                 <Tooltip></Tooltip>
                 <Legend></Legend>
               </PieChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer>)}
           </div>
         </div>
       </div>

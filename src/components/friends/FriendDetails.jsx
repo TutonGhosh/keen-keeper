@@ -5,10 +5,12 @@ import { useContext } from "react";
 import { BsChatLeftText } from "react-icons/bs";
 import { FiPhoneCall } from "react-icons/fi";
 import { IoReturnUpBack, IoVideocamOutline } from "react-icons/io5";
-import { MdOutlineArchive } from "react-icons/md";
+import { MdOutlineArchive, MdWatchLater } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { TbBellRinging } from "react-icons/tb";
 import { logContext } from "../context/FriendsLogContext";
+import { TfiStatsUp } from "react-icons/tfi";
+import { FaHome } from "react-icons/fa";
 
 
 const FriendDetails = ({friendDetails}) => {
@@ -153,8 +155,10 @@ const FriendDetails = ({friendDetails}) => {
           </div>
         </div>
 
-        <div className="my-15 flex justify-center">
-          <Link href="/" className="btn border-0 shadow-none rounded-lg text-xl lg:text-3xl text-white font-bold bg-[#244D3f] lg:p-7"><IoReturnUpBack/> Back</Link>
+        <div className="my-15 flex flex-wrap justify-center items-center gap-5">
+          <Link href="/" className="btn border-0 shadow-none rounded-lg text-xl lg:text-2xl text-white font-bold bg-[#244D3f] lg:p-7"><FaHome/>Home</Link>
+          <Link href="/timeline" className="btn border-0 shadow-none rounded-lg text-xl lg:text-2xl text-white font-bold bg-[#244D3f] lg:p-7"><MdWatchLater/>Timeline</Link>
+          <Link href="/stats" className="btn border-0 shadow-none rounded-lg text-xl lg:text-2xl text-white font-bold bg-[#244D3f] lg:p-7"><TfiStatsUp/>Stats</Link>
         </div>
       </div>
     );

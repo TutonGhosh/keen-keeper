@@ -2,7 +2,7 @@
 import Timeline from '@/components/timeline/Timeline';
 import React from 'react';
 
-const Timelinepage = () => {
+const TimelinePage = () => {
     return (
         <div>
             <Timeline></Timeline>
@@ -10,4 +10,4 @@ const Timelinepage = () => {
     );
 };
 
-export default Timelinepage;
+export default TimelinePage;

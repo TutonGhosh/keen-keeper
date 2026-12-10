@@ -15,7 +15,7 @@ const Timeline = () => {
           <h1 className="text-2xl font-bold">Timeline</h1>
 
         {timelineData.length === 0 && 
-        <div className='my-5 h-52 p-5 md:p-20 rounded-xl bg-[#F8FAFC] flex justify-center items-center'>
+        <div className='my-10 h-100 p-5 md:p-20 rounded-xl bg-[#F8FAFC] flex justify-center items-center'>
             <h1 className="text-xl md:text-2xl font-bold text-[#244D3f]">No Activity Yet!</h1>    
         </div>}
 
