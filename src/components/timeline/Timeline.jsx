@@ -9,6 +9,7 @@ import { BsChatLeftText } from 'react-icons/bs';
 
 const Timeline = () => {
     const {timelineData} = useContext(logContext);
+    console.log(timelineData);
     return (
       <div className="my-27 md:my-25 p-5 md:max-w-4/5 md:mx-auto">
           <h1 className="text-2xl font-bold">Timeline</h1>
