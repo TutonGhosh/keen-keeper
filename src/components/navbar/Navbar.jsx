@@ -10,9 +10,9 @@ const Navbar = () => {
     const pathName = usePathname()
     const links = 
     <>
-        <li><Link href="/" className={pathName === "/" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700' }><FaHome/>Home</Link></li>
-        <li><Link href="/timeline" className={pathName === "/timeline" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700' }><MdWatchLater/>Timeline</Link></li>
-        <li><Link href="/stats"  className={pathName === "/stats" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700' }><TfiStatsUp/>Stats</Link></li>
+        <li><Link href="/" className={`${pathName === "/" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700' } text-base`}><FaHome/>Home</Link></li>
+        <li><Link href="/timeline" className={`${pathName === "/timeline" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700'} text-base`}><MdWatchLater/>Timeline</Link></li>
+        <li><Link href="/stats"  className={`${pathName === "/stats" ? 'bg-[#244D3F] text-white' : 'bg-none text-gray-700'} text-base`}><TfiStatsUp/>Stats</Link></li>
     </>
     return (
       <div>
@@ -48,7 +48,7 @@ const Navbar = () => {
                 {links}
               </ul>
             </div>
-            <h1 className="text-2xl text-[#1F2937] font-extrabold p-2 px-1">Keen<span className="font-semibold text-[#244D3F]">Keeper</span></h1>
+            <h1 className="text-3xl text-[#1F2937] font-extrabold p-2 px-1">Keen<span className="font-semibold text-[#244D3F]">Keeper</span></h1>
           </div>
           <div className="navbar-end hidden md:flex">
             <ul className="menu menu-horizontal px-1 space-x-2 fone-black">

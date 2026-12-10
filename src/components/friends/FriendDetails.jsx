@@ -1,15 +1,23 @@
+'use client';
 import Image from "next/image";
+import Link from "next/link";
+import { useContext } from "react";
 import { BsChatLeftText } from "react-icons/bs";
 import { FiPhoneCall } from "react-icons/fi";
-import { IoVideocamOutline } from "react-icons/io5";
+import { IoReturnUpBack, IoVideocamOutline } from "react-icons/io5";
 import { MdOutlineArchive } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { TbBellRinging } from "react-icons/tb";
+import { logContext } from "../context/FriendsLogContext";
+
 
 const FriendDetails = ({friendDetails}) => {
-    const {picture, name, days_since_contact, next_due_date, tags, status, bio, goal} = friendDetails;
+  const {picture, name, days_since_contact, next_due_date, tags, status, bio, goal} = friendDetails;
+
+  const { addTimelineEntry } = useContext(logContext);
+
     return (
-      <div className="my-20 p-5">
+      <div className="my-25 p-5">
         <div className="parent flex flex-col lg:grid lg:grid-cols-4 gap-5">
             {/* Profile */}
           <div className="lg:grid lg:row-span-2">
@@ -46,10 +54,10 @@ const FriendDetails = ({friendDetails}) => {
           {/* Day Since Contact */}
           <div className="">
             <div className="p-10 space-y-3 text-center bg-[#F8FAFC] rounded-2xl">
-              <h1 className="text-4xl text-[#244D3f] font-bold">
+              <h1 className="text-xl lg:text-2xl text-[#244D3f] font-bold">
                 {days_since_contact}
               </h1>
-              <p className="text-lg text-gray-600 font-bold">
+              <p className="text-base lg:text-lg text-gray-600 font-bold">
                 Day Since Contact
               </p>
             </div>
@@ -58,7 +66,7 @@ const FriendDetails = ({friendDetails}) => {
           {/* Goal */}
           <div className="">
             <div className="p-10 space-y-3 text-center bg-[#F8FAFC] rounded-2xl">
-              <h1 className="text-xl lg:text-4xl text-[#244D3f] font-bold">{goal}</h1>
+              <h1 className="text-xl lg:text-2xl text-[#244D3f] font-bold">{goal}</h1>
               <p className="text-base lg:text-lg text-gray-600 font-bold">Goal (Day)</p>
             </div>
           </div>
@@ -66,7 +74,7 @@ const FriendDetails = ({friendDetails}) => {
           {/* Next Due Date */}
           <div className="">
             <div className="p-10 space-y-3 text-center bg-[#F8FAFC] rounded-2xl">
-              <h1 className="text-xl lg:text-4xl text-[#244D3f] font-bold">
+              <h1 className="text-xl lg:text-2xl text-[#244D3f] font-bold">
                 {next_due_date}
               </h1>
               <p className="text-base lg:text-lg text-gray-600 font-bold">Next Due</p>
@@ -75,7 +83,7 @@ const FriendDetails = ({friendDetails}) => {
 
           {/* Relationship Goal */}
           <div className="grid col-span-3">
-            <div className="flex justify-between p-5 md:p-10 bg-[#F8FAFC] rounded-2xl">
+            <div className="flex justify-between p-5 md:p-10 md:py-10 bg-[#F8FAFC] rounded-2xl">
               <div className="space-y-5">
                 <h1 className="text-lg md:text-3xl text-[#244D3f] font-bold">
                   Relationship Goal
@@ -94,26 +102,26 @@ const FriendDetails = ({friendDetails}) => {
 
           {/* CALL, TEXT, VIDEO */}
           <div className="grid col-start-2 col-span-3 row-span-1">
-            <div className="bg-[#F8FAFC] rounded-2xl p-4 space-y-3">
+            <div className="bg-[#F8FAFC] rounded-2xl p-5 md:p-10 space-y-5">
               <div>
-                <h1 className="text-lg md:text-2xl text-[#244D3f] font-semibold">
+                <h1 className="text-lg md:text-3xl text-[#244D3f] font-bold">
                   Quick Check-In
                 </h1>
               </div>
               <div className="grid grid-cols-3 gap-5">
-                <div className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10">
+                <div onClick={() => addTimelineEntry('Call', friendDetails)} className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10 border-2">
                   <h1 className="text-2xl md:text-3xl text-[#244D3f] font-bold">
                     <FiPhoneCall />
                   </h1>
                   <p className="hidden md:flex text-sm md:text-base text-[#244D3f] font-bold">CALL</p>
                 </div>
-                <div className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10">
+                <div onClick={() => addTimelineEntry('Text', friendDetails)} className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10 border-2">
                   <h1 className="text-2xl md:text-3xl text-[#244D3f] font-bold">
                     <BsChatLeftText />
                   </h1>
                   <p className="hidden md:flex text-sm md:text-base text-[#244D3f] font-bold">TEXT</p>
                 </div>
-                <div className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10">
+                <div onClick={() => addTimelineEntry('Video', friendDetails)} className="btn flex flex-col text-center bg-white rounded-lg p-5 md:p-10 border-2">
                   <h1 className="text-2xl md:text-3xl text-[#244D3f] font-bold">
                     <IoVideocamOutline />
                   </h1>
@@ -125,24 +133,28 @@ const FriendDetails = ({friendDetails}) => {
 
           {/* Snooze, Archive, Delete */}
           <div className="col-start-1 row-start-3 space-y-5">
-            <div className="btn w-full shadow-none">
+            <div className="btn bg-[#F8FAFC] w-full shadow-none border-2">
               <h1 className="flex items-center justify-center gap-2">
                 <TbBellRinging className="text-lg" /> Snooze 2 Weeks
               </h1>
             </div>
-            <div className="btn w-full shadow-none">
+            <div className="btn bg-[#F8FAFC] w-full shadow-none border-2">
               <h1 className="flex items-center justify-center gap-2">
                 <MdOutlineArchive className="text-lg" />
                 Archive
               </h1>
             </div>
-            <div className="btn w-full shadow-none">
+            <div className="btn bg-[#F8FAFC] w-full shadow-none border-2">
               <h1 className="flex items-center justify-center gap-2 text-red-500">
                 <RiDeleteBin6Line className="text-lg" />
                 Delete
               </h1>
             </div>
           </div>
+        </div>
+
+        <div className="my-15 flex justify-center">
+          <Link href="/" className="btn border-0 shadow-none rounded-lg text-xl lg:text-3xl text-white font-bold bg-[#244D3f] lg:p-7"><IoReturnUpBack/> Back</Link>
         </div>
       </div>
     );

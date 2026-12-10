@@ -6,7 +6,7 @@ const FriendCard = ({friend}) => {
     const {picture, name, days_since_contact, tags, status, id} = friend;
     return (
       <Link href={`/friends/${id}`}>
-        <div className="card bg-base-100 border-2 border-gray-100">
+        <div className="card bg-[#F8FAFC]">
           <figure className="px-10 pt-10">
             <Image
             src={picture}
